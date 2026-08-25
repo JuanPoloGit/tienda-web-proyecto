@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------
+   Design tokens. Cambiar aquí el color de marca y se propaga a
+   toda la página: no hay colores hardcodeados en los componentes.
+   --------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-brand-50: #fff1f6;
+  --color-brand-100: #ffe3ee;
+  --color-brand-200: #ffc7de;
+  --color-brand-300: #ff9bc2;
+  --color-brand-400: #ff5f9c;
+  --color-brand-500: #f8317c;
+  --color-brand-600: #e11162;
+  --color-brand-700: #bd0a50;
+  --color-brand-800: #9c0c46;
+  --color-brand-900: #830f40;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink-800 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
